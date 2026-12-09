@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Catálogo de Productos{% endblock %}
+{% block content %}
+<!-- CABECERA -->
+<h1 class="mb-3">Catálogo de Productos</h1>
+
+<!-- FORMULARIO DE BÚSQUEDA GET -->
+<form method="get" class="row g-2 mb-4">
+  <div class="col-md-8">
+    <input type="text" name="q" class="form-control"
+           placeholder="Buscar por nombre, código de barras o categoría..." value="{{ query }}">
+  </div>
+  <div class="col-md-2 d-grid">
+    <button type="submit" class="btn btn-primary">Buscar</button>
+  </div>
+  <div class="col-md-2 d-grid">
+    <a href="{% url 'producto_lista' %}" class="btn btn-outline-secondary">Limpiar Búsqueda</a>
+  </div>
+</form>
+
+<!-- RESULTADOS DE BÚSQUEDA / TARJETAS -->
+<div class="row">
+  {% for producto in productos %}
+  <div class="col-md-4 mb-3">
+    <div class="card h-100 shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title">{{ producto.nombre }}</h5>
+        <h6 class="card-subtitle mb-2 text-muted">Código de barras: {{ producto.codigo_barras }}</h6>
+        <p class="card-text"><strong>Categoría:</strong> {{ producto.categoria.nombre }}</p>
+        <p class="card-text"><strong>Precio:</strong> ${{ producto.precio }}</p>
+        <p class="card-text"><strong>Stock:</strong> {{ producto.stock }}</p>
+      </div>
+
+      {% if user.is_authenticated %}
+      <div class="card-footer bg-white d-flex gap-2">
+        <a href="{% url 'producto_editar' producto.pk %}" class="btn btn-sm btn-outline-primary">Editar</a>
+        <a href="{% url 'producto_eliminar' producto.pk %}" class="btn btn-sm btn-outline-danger">Eliminar</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+  {% empty %}
+  <div class="alert alert-warning">No se encontraron productos que coincidan con la búsqueda "{{ query }}".</div>
+  {% endfor %}
+</div>
+
+<!-- PAGINACIÓN QUE CONSERVA EL TÉRMINO BUSCADO -->
+{% if is_paginated %}
+<nav class="mt-4">
+  <ul class="pagination justify-content-center">
+    {% if page_obj.has_previous %}
+    <li class="page-item">
+      <a class="page-link" href="?page={{ page_obj.previous_page_number }}&q={{ query|urlencode }}">Anterior</a>
+    </li>
+    {% endif %}
+
+    <li class="page-item active">
+      <span class="page-link">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    </li>
+
+    {% if page_obj.has_next %}
+    <li class="page-item">
+      <a class="page-link" href="?page={{ page_obj.next_page_number }}&q={{ query|urlencode }}">Siguiente</a>
+    </li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}
+{% endblock %}
