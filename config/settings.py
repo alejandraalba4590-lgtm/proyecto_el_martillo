@@ -133,3 +133,6 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = 'producto_lista'
 LOGOUT_REDIRECT_URL = 'login'
 MESSAGE_TAGS = {messages.ERROR: 'danger'}
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'

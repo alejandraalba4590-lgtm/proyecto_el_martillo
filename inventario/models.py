@@ -21,6 +21,8 @@ class Producto(models.Model):
         related_name='productos'
     )
 
+    imagen = models.ImageField(upload_to='productos/', null=True, blank=True)
+
     def __str__(self):
         return f"{self.codigo_barras} - {self.nombre}"
 

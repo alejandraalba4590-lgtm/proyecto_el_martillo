@@ -23,6 +23,17 @@
   {% for producto in productos %}
   <div class="col-md-4 mb-3">
     <div class="card h-100 shadow-sm">
+      <div class="card h-100 shadow-sm">
+  {% if producto.imagen %}
+    <img src="{{ producto.imagen.url }}" class="card-img-top" alt="{{ producto.nombre }}" style="height: 200px; object-fit: cover;">
+  {% else %}
+    <div class="card-img-top bg-light d-flex align-items-center justify-content-center text-muted" style="height: 200px;">
+      Sin imagen
+    </div>
+  {% endif %}
+
+  <div class="card-body">
+    <h5 class="card-title">{{ producto.nombre }}</h5>
       <div class="card-body">
         <h5 class="card-title">{{ producto.nombre }}</h5>
         <h6 class="card-subtitle mb-2 text-muted">Código de barras: {{ producto.codigo_barras }}</h6>

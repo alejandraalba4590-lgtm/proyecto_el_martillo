@@ -7,7 +7,7 @@
       <div class="card-body p-4">
         <h3 class="mb-3">{% if object %}Editar producto{% else %}Nuevo producto{% endif %}</h3>
 
-        <form method="post">
+        <form method="post" enctype="multipart/form-data">
           {% csrf_token %}
 
           {% for field in form %}
